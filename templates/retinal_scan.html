@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Retinal Scan Upload - Scan2Care</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #6a0dad, #9b59b6);
+        color: #fff;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+      }
+      nav {
+        background: #4b0082;
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+      }
+      .nav-links {
+        display: flex;
+        gap: 40px;
+      }
+      nav a {
+        color: #fff;
+        font-size: 1.4em;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+      nav a:hover {
+        color: #ffd700;
+      }
+      .logo {
+        height: 50px;
+      }
+      .site-name {
+        font-size: 2.5em;
+        font-weight: bold;
+        margin: 20px 0;
+      }
+      .card {
+        background: #fff;
+        color: #6a0dad;
+        padding: 30px;
+        margin: 50px auto;
+        border-radius: 12px;
+        width: 1200px;
+        height: auto;
+        box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.2);
+      }
+      .form-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 40px;
+        margin-bottom: 30px;
+      }
+      .form-box {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      input[type="file"],
+      input[type="email"] {
+        padding: 12px;
+        border: 2px solid #6a0dad;
+        border-radius: 8px;
+        width: 90%;
+        cursor: pointer;
+      }
+      .button-group {
+        display: flex;
+        justify-content: center;
+        gap: 20px; /* spacing between buttons */
+        margin-top: 20px;
+      }
+      button {
+        padding: 12px 20px;
+        background: #6a0dad;
+        color: #fff;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      button:hover {
+        background: #9b59b6;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navigation Bar -->
+    <nav>
+      <div class="nav-links">
+        <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('report') }}">Reports</a>
+        <a href="{{ url_for('schedule') }}">Schedule</a>
+        <a href="{{ url_for('admin_settings') }}">Settings</a>
+      </div>
+      <img src="{{ url_for('static', filename='images/logo.png') }}" 
+     alt="Scan2Care Logo" 
+     class="logo" />
+    </nav>
+
+    <!-- Website Name -->
+    <div class="site-name">Scan2Care</div>
+
+    <div class="card">
+      <h2>Upload Retinal Scan Image</h2>
+      <form
+        id="scanForm"
+        enctype="multipart/form-data"
+      >
+        <!-- Side by side fields -->
+        <div class="form-row">
+          <div class="form-box">
+            <label><strong>Upload Image</strong></label>
+            <input type="file" name="image" accept="image/*" required />
+          </div>
+          <div class="form-box">
+            <label><strong>Patient Email</strong></label>
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter recipient email"
+              required
+            />
+            <label><strong>Hospital Email</strong></label>
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter recipient email"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- Buttons with spacing -->
+        <div class="button-group">
+          <button type="button" id="generateBtn">Generate Report</button>
+          <button type="button" id="emailBtn" >
+            Send Report
+          </button>
+          <button type="button" id="saveBtn" >
+            Save Report
+          </button>
+        </div>
+      </form>
+    </div>
+  </body>
+  <script>
+  document.getElementById("generateBtn").addEventListener("click", async function () {
+    const form = document.getElementById("scanForm");
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch("/analyze", {
+        method: "POST",
+        body: formData
+      });
+
+      const result = await response.json(); 
+      alert(result.message || "✅ Report generated successfully!"); } 
+    catch (error) { 
+      alert("❌ Network or server error occurred."); 
+    }
+  });
+
+  document.getElementById("emailBtn").addEventListener("click", async function () {
+    const form = document.getElementById("scanForm");
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch("/email_function", {
+        method: "POST",
+        body: formData
+      });
+
+      const result = await response.json();
+      alert(result.message || "✅ Email sent successfully!");
+    } 
+    catch (error) {
+      alert("❌ Error sending email.");
+    }
+  });
+
+document.getElementById("saveBtn").addEventListener("click", async function () {
+    try {
+      const response = await fetch("/download-report", {
+        method: "GET"
+      });
+
+      if (response.ok) {
+        alert("✅ Report saved successfully!");
+        window.location.href = "/download-report";  // triggers download
+      } else {
+        alert("❌ Report not found. Generate first.");
+      }
+    } 
+    catch (error) {
+      alert("❌ Error saving report.");
+    }
+  });
+
+</script>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Dashboard - Scan2Care</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #6a0dad, #9b59b6);
+        color: #fff;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+      }
+      /* Navigation Bar */
+      nav {
+        background: #4b0082;
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+      }
+      .nav-links {
+        display: flex;
+        gap: 40px;
+      }
+      nav a {
+        color: #fff;
+        font-size: 1.4em;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+      nav a:hover {
+        color: #ffd700;
+      }
+      .logo {
+        height: 50px;
+      }
+      /* Website Name */
+      .site-name {
+        font-size: 2.5em;
+        font-weight: bold;
+        margin: 20px 0;
+      }
+      .card {
+        background: #fff;
+        color: #6a0dad;
+        padding: 30px;
+        margin: 30px auto;
+        border-radius: 12px;
+        width: 1200px;
+        box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.2);
+        text-align: center;
+      }
+
+      .card h2 {
+        font-size: 2em;
+        margin-bottom: 15px;
+      }
+
+      .card h3 {
+        margin-top: 25px;
+        font-size: 1.8em;
+        color: #4b0082;
+      }
+
+      .card p {
+        font-size: 1.4em;
+        line-height: 1.6;
+        margin: 10px 0;
+      }
+
+      .scans-container {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 20px;
+      }
+
+      .scan-item {
+        text-align: center;
+        width: 40%;
+      }
+
+      .scan-item img {
+        height: 250px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s;
+      }
+
+      .scan-item img:hover {
+        transform: scale(1.05);
+      }
+
+      .scan-item p {
+        margin-top: 10px;
+        font-size: 1.1em;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav>
+      <div class="nav-links">
+        <a href="{{ url_for('user_dashboard') }}">Home</a>
+        <a href="{{ url_for('appointment') }}">Book Appointment</a>
+        <a href="{{ url_for('user_report') }}">Download Reports</a>
+        <a href="{{ url_for('user_settings') }}">Settings</a>
+      </div>
+      <!-- Logo on the right -->
+      <img src="{{ url_for('static', filename='images/logo.png') }}" 
+     alt="Scan2Care Logo" 
+     class="logo" />
+    </nav>
+
+    <!-- Website Name -->
+    <div class="site-name">Scan2Care</div>
+
+    <!-- User Dashboard Card -->
+    <div class="card">
+      <p>
+        Welcome to <strong>Scan2Care</strong> — your trusted health scanning
+        service. We provide advanced diagnostic scans to ensure early detection
+        and better care.
+      </p>
+
+      <p>
+        This center is run by retinal diagnostics, <strong>Dr. Kumar</strong> ensures that every patient receives
+        accurate results and personalized care.
+      </p>
+
+      <!-- Scans Available -->
+      <h3>Available Scans</h3>
+      <div class="scans-container">
+        
+        <div class="scan-item">
+          <img src="{{ url_for('static', filename='images/retinal_scan.jpg') }}" alt="Retinal Scan" />
+          <p><strong>Retinal Scan</strong><br />For eye and vision care</p>
+        </div>
+      </div>
+
+      <!-- Location -->
+      <h3>Our Location</h3>
+      <p>
+        📍 Scan2Care Diagnostic Center<br />
+        Virudhunagar, Tamil Nadu, India
+      </p>
+    </div>
+  </body>
+</html>

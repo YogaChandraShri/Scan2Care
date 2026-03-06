@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings - Scan2Care</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #6a0dad, #9b59b6);
+        color: #fff;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+      }
+      /* Navigation Bar */
+      nav {
+        background: #4b0082;
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+      }
+      .nav-links {
+        display: flex;
+        gap: 40px;
+      }
+      nav a {
+        color: #fff;
+        font-size: 1.4em;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+      nav a:hover {
+        color: #ffd700;
+      }
+      .logo {
+        height: 50px;
+      }
+      .site-name {
+        font-size: 2.5em;
+        font-weight: bold;
+        margin: 20px 0;
+      }
+      .card {
+        background: #fff;
+        color: #6a0dad;
+        padding: 30px;
+        margin: 30px auto;
+        border-radius: 12px;
+        width: 600px;
+        box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.2);
+      }
+      .logout {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 20px;
+        background: #6a0dad;
+        color: #fff;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+      .logout:hover {
+        background: #9b59b6;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav>
+      <div class="nav-links">
+        <a href="{{ url_for('user_dashboard') }}">Home</a>
+        <a href="{{ url_for('appointment') }}">Book Appointment</a>
+        <a href="{{ url_for('user_report') }}">Download Reports</a>
+        <a href="{{ url_for('user_settings') }}">Settings</a>
+      </div>
+      <img src="{{ url_for('static', filename='images/logo.png') }}" 
+     alt="Scan2Care Logo" 
+     class="logo" />
+    </nav>
+
+    <!-- Website Name -->
+    <div class="site-name">Scan2Care</div>
+
+    <!-- Settings Card -->
+    <div class="card">
+      <h2>Settings</h2>
+      <p>Manage your preferences and account options here.</p>
+
+      <!-- Logout Option -->
+      <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Appointment - Scan2Care</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #6a0dad, #9b59b6);
+        color: #fff;
+        text-align: center;
+        padding: 0;
+        margin: 0;
+      }
+      /* Navigation Bar */
+      nav {
+        background: #4b0082;
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+      }
+      .nav-links {
+        display: flex;
+        gap: 40px;
+      }
+      nav a {
+        color: #fff;
+        font-size: 1.4em;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+      nav a:hover {
+        color: #ffd700;
+      }
+      .logo {
+        height: 50px;
+      }
+      /* Website Name */
+      .site-name {
+        font-size: 2.5em;
+        font-weight: bold;
+        margin: 20px 0;
+      }
+      .card {
+        background: #fff;
+        color: #6a0dad;
+        padding: 40px;
+        margin: 40px auto;
+        border-radius: 16px;
+        width: 700px;
+        box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      input,
+      select {
+        margin-top: 20px; /* bigger spacing */
+        padding: 16px; /* bigger padding */
+        border: 3px solid #6a0dad; /* thicker border */
+        border-radius: 12px; /* bigger radius */
+        width: 95%;
+        font-size: 1.4em; /* bigger text */
+      }
+
+      button {
+        margin-top: 30px;
+        padding: 16px 28px; /* bigger button */
+        background: #6a0dad;
+        color: #fff;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+        font-size: 1.4em; /* bigger text */
+      }
+
+      button:hover {
+        background: #9b59b6;
+      }
+
+      h2 {
+        font-size: 2.2em; /* bigger heading */
+        margin-bottom: 20px;
+      }
+
+      button {
+        margin-top: 40px; /* doubled */
+        padding: 24px 40px; /* doubled */
+        background: #6a0dad;
+        color: #fff;
+        border-radius: 16px; /* doubled */
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+        font-size: 2em; /* doubled */
+      }
+      button:hover {
+        background: #9b59b6;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav>
+      <div class="nav-links">
+        <a href="{{ url_for('user_dashboard') }}">Home</a>
+        <a href="{{ url_for('appointment') }}">Book Appointment</a>
+        <a href="{{ url_for('user_report') }}">Download Reports</a>
+        <a href="{{ url_for('user_settings') }}">Settings</a>
+      </div>
+      <img src="{{ url_for('static', filename='images/logo.png') }}" 
+     alt="Scan2Care Logo" 
+     class="logo" />
+    </nav>
+
+    <!-- Website Name -->
+    <div class="site-name">Scan2Care</div>
+
+    <!-- Appointment Booking Card -->
+    <div class="card">
+      <h2>Book Your Appointment</h2>
+      <form action="/book_appointment" method="POST">
+        <input
+          type="text"
+          name="user_name"
+          placeholder="Your Name"
+          required
+        /><br />
+        <input type="date" name="date" required /><br />
+        <input type="time" name="time" required /><br />
+        <select name="scan_type" required>
+          <option value="">Select Scan Type</option>
+          <option value="Retinal Scan">Retinal Scan</option></select
+        ><br />
+        <button type="submit">Book Schedule</button>
+      </form>
+    </div>
+  </body>
+</html>
