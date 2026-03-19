@@ -209,7 +209,7 @@ def analyze():
         raw_image = PIL.Image.open(processed_path)
 
         # Gemini Client
-        client = genai.Client(api_key="AIzaSyD0zaGaEBmGknYpKD7lphh2FU1AhCVRaYc")
+        client = genai.Client(api_key="")
         
         response = client.models.generate_content(
             model="gemini-2.5-flash",
@@ -352,7 +352,7 @@ def register():
 def send_email_with_attachment():
 
     sender_email = "yogachandrashri18@gmail.com"
-    sender_password = "zaye pebe pjdr btvm"
+    sender_password = ""
 
     patient_email = request.form.get('patient_email')
     hospital_email = request.form.get('hospital_email')   # 👉 Put your admin/center email here
