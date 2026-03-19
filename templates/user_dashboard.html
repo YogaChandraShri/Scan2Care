@@ -103,14 +103,13 @@
   </head>
   <body>
     <!-- Navigation Bar -->
-    <nav>
+        <nav>
       <div class="nav-links">
         <a href="{{ url_for('user_dashboard') }}">Home</a>
+        <a href="{{ url_for('reports') }}">Download Reports</a>
         <a href="{{ url_for('appointment') }}">Book Appointment</a>
-        <a href="{{ url_for('user_report') }}">Download Reports</a>
         <a href="{{ url_for('user_settings') }}">Settings</a>
       </div>
-      <!-- Logo on the right -->
       <img src="{{ url_for('static', filename='images/logo.png') }}" 
      alt="Scan2Care Logo" 
      class="logo" />

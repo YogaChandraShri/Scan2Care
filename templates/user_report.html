@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Report - Scan2Care</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #6a0dad, #9b59b6);
+        color: #fff;
+        text-align: center;
+        padding: 0;
+        margin: 0;
+      }
+      /* Navigation Bar */
+      nav {
+        background: #4b0082;
+        padding: 15px 30px;
+        display: flex;
+        justify-content: flex-start; /* align links to the left */
+        align-items: center;
+        gap: 40px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+      }
+      nav a {
+        color: #fff;
+        font-size: 1.4em;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+        padding: 10px;
+      }
+      nav a:hover {
+        color: #ffd700;
+      }
+      .logo {
+        height: 50px;
+        margin-left: auto; /* push logo to the far right */
+      }
+      /* Website Name */
+      .site-name {
+        font-size: 2.5em;
+        font-weight: bold;
+        margin: 20px 0;
+      }
+      /* Card for Table */
+      .card {
+        background: #fff;
+        color: #6a0dad;
+        padding: 30px;
+        margin: 30px auto;
+        border-radius: 12px;
+        width: 80%;
+        box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.2);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+      }
+      th,
+      td {
+        border: 1px solid #6a0dad;
+        padding: 12px;
+        text-align: center;
+      }
+      th {
+        background: #6a0dad;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+       <nav>
+      <div class="nav-links">
+        <a href="{{ url_for('user_dashboard') }}">Home</a>
+        <a href="{{ url_for('reports') }}">Download Reports</a>
+        <a href="{{ url_for('appointment') }}">Book Appointment</a>
+        <a href="{{ url_for('user_settings') }}">Settings</a>
+      </div>
+      <img src="{{ url_for('static', filename='images/logo.png') }}" 
+     alt="Scan2Care Logo" 
+     class="logo" />
+    </nav>
+
+    <!-- Website Name -->
+    <div class="site-name">Scan2Care</div>
+
+    <!-- Card with Table -->
+    <div class="card">
+      
+<h2>My Scan Reports</h2>
+
+<table>
+
+<tr>
+<th>Date</th>
+<th>Download</th>
+</tr>
+
+{% for report in reports %}
+
+<tr>
+<td>{{ report.created_at }}</td>
+<td>
+<a href="{{ url_for('download_report', filename=report.report_filename) }}">
+<button class="download-btn">Download</button>
+</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+    </div>
+  </body>
+</html>

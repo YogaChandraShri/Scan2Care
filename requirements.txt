@@ -1,0 +1,9 @@
+flask 
+werkzeug
+numpy 
+fpdf 
+matplotlib
+opencv-python
+Pillow
+mysql-connector-python
+google-genai

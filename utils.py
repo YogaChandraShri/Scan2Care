@@ -3,6 +3,8 @@ import os
 import numpy as np
 from datetime import datetime
 from fpdf import FPDF
+import matplotlib
+matplotlib.use("Agg")   # Disable Tkinter GUI backend
 import matplotlib.pyplot as plt
 
 

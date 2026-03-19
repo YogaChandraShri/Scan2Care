@@ -91,6 +91,69 @@
       button:hover {
         background: #9b59b6;
       }
+
+      .card {
+  background: #fff;
+  color: #6a0dad;
+  padding: 40px;
+  margin: 50px auto;
+  border-radius: 12px;
+  width: 900px;
+  box-shadow: 0px 6px 20px rgba(0,0,0,0.2);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-top: 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.form-group.full {
+  grid-column: span 2;
+}
+
+#pname {
+  padding: 12px;
+  border: 2px solid #6a0dad;
+  border-radius: 8px;
+  width: 95%;
+}
+
+input {
+  padding: 12px;
+  border: 2px solid #6a0dad;
+  border-radius: 8px;
+  width: 90%;
+}
+
+.button-group {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+button {
+  padding: 12px 25px;
+  background: #6a0dad;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #9b59b6;
+}
+
     </style>
   </head>
 
@@ -112,49 +175,57 @@
     <div class="site-name">Scan2Care</div>
 
     <div class="card">
-      <h2>Upload Retinal Scan Image</h2>
-      <form
-        id="scanForm"
-        enctype="multipart/form-data"
-      >
-        <!-- Side by side fields -->
-        <div class="form-row">
-          <div class="form-box">
-            <label><strong>Upload Image</strong></label>
-            <input type="file" name="image" accept="image/*" required />
-          </div>
-          <div class="form-box">
-            <label><strong>Patient Email</strong></label>
-            <input
-              type="email"
-              name="email"
-              placeholder="Enter recipient email"
-              required
-            />
-            <label><strong>Hospital Email</strong></label>
-            <input
-              type="email"
-              name="email"
-              placeholder="Enter recipient email"
-              required
-            />
-          </div>
-        </div>
 
-        <!-- Buttons with spacing -->
-        <div class="button-group">
-          <button type="button" id="generateBtn">Generate Report</button>
-          <button type="button" id="emailBtn" >
-            Send Report
-          </button>
-          <button type="button" id="saveBtn" >
-            Save Report
-          </button>
-        </div>
-      </form>
-    </div>
+<h2>Upload Retinal Scan Image</h2>
+
+<form id="scanForm" enctype="multipart/form-data">
+
+<div class="form-grid">
+
+<!-- Patient Name -->
+<div class="form-group full">
+<label><strong>Patient Name</strong></label>
+<input id="pname" type="text" name="patient_name" placeholder="Enter Patient Name" required>
+</div>
+
+<div class="form-group">
+<label><strong>Patient Phone Number</strong></label>
+<input type="tel" name="phno" placeholder="Enter your mobile number" required>
+</div>
+
+<!-- Upload Image -->
+<div class="form-group">
+<label><strong>Upload Image</strong></label>
+<input type="file" name="image" accept="image/*" required>
+</div>
+
+<!-- Patient Email -->
+<div class="form-group">
+<label><strong>Patient Email</strong></label>
+<input type="email" name="patient_email" placeholder="Enter patient email" required>
+</div>
+
+<!-- Hospital Email -->
+<div class="form-group">
+<label><strong>Hospital Email</strong></label>
+<input type="email" name="hospital_email" placeholder="Enter hospital email" required>
+</div>
+
+
+
+
+</div>
+
+<div class="button-group">
+<button type="button" id="generateBtn">Generate Report</button>
+<button type="button" id="emailBtn">Send Report</button>
+</div>
+
+</form>
+</div>
   </body>
   <script>
+    let generatedFilename = "";
   document.getElementById("generateBtn").addEventListener("click", async function () {
     const form = document.getElementById("scanForm");
     const formData = new FormData(form);
@@ -166,16 +237,17 @@
       });
 
       const result = await response.json(); 
-      alert(result.message || "✅ Report generated successfully!"); } 
+      generatedFilename=result.filename
+      alert(result.message,"!"); } 
     catch (error) { 
-      alert("❌ Network or server error occurred."); 
+      alert("❌",error); 
     }
   });
 
   document.getElementById("emailBtn").addEventListener("click", async function () {
     const form = document.getElementById("scanForm");
     const formData = new FormData(form);
-
+    formData.append("filename", generatedFilename);
     try {
       const response = await fetch("/email_function", {
         method: "POST",
@@ -187,24 +259,6 @@
     } 
     catch (error) {
       alert("❌ Error sending email.");
-    }
-  });
-
-document.getElementById("saveBtn").addEventListener("click", async function () {
-    try {
-      const response = await fetch("/download-report", {
-        method: "GET"
-      });
-
-      if (response.ok) {
-        alert("✅ Report saved successfully!");
-        window.location.href = "/download-report";  // triggers download
-      } else {
-        alert("❌ Report not found. Generate first.");
-      }
-    } 
-    catch (error) {
-      alert("❌ Error saving report.");
     }
   });
 
