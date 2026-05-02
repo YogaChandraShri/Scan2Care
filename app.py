@@ -11,9 +11,9 @@ import mysql.connector
 
 def get_db_connection():
     return mysql.connector.connect(
-        host="host.docker.internal",
-        user="root",
-        password="",      # Put your MySQL password if you have one
+        host="scan2care-db.mysql.database.azure.com",
+        user="adminuser",
+        password="yoga@2006",
         database="scan2care"
     )
 
