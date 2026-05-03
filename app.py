@@ -10,12 +10,17 @@ import PIL.Image
 import mysql.connector
 
 def get_db_connection():
-    return mysql.connector.connect(
-        host="scan2care-db.mysql.database.azure.com",
-        user="adminuser",
-        password="yoga@2006",
-        database="scan2care"
-    )
+    try:
+        return mysql.connector.connect(
+            host="scan2care-db.mysql.database.azure.com",
+            user="adminuser@scan2care-db",
+            password="yoga@2006",
+            database="scan2care",
+            ssl_disabled=False
+        )
+    except Exception as e:
+        print("DB ERROR:", e)
+        return None
 
 from utils import (
     preprocess_scan,
@@ -394,5 +399,11 @@ def send_email_with_attachment():
 # ==========================
 # RUN SERVER
 # ==========================
+import os
+
 if __name__ == "__main__":
-    app.run(debug=True,host='0.0.0.0',port=5000)
+    app.run(
+        debug=True,
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000))
+    )
