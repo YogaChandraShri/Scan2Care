@@ -13,7 +13,7 @@ def get_db_connection():
     try:
         return mysql.connector.connect(
             host="scan2care-db.mysql.database.azure.com",
-            user="adminuser@scan2care-db",
+            user="adminuser",
             password="yoga@2006",
             database="scan2care",
             ssl_disabled=False
