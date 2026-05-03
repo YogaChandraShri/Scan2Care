@@ -7,7 +7,7 @@ pool:
 steps:
 - task: Docker@2
   inputs:
-    containerRegistry: 'scan2care-connection'
+    containerRegistry: 'scan2care'
     repository: 'scan2care-app'
     command: 'buildAndPush'
     Dockerfile: '**/Dockerfile'
