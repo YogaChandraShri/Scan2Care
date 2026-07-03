@@ -12,11 +12,10 @@ import mysql.connector
 def get_db_connection():
     try:
         return mysql.connector.connect(
-            host="scan2care-db.mysql.database.azure.com",
-            user="adminuser",
-            password="yoga@2006",
-            database="scan2care",
-            ssl_disabled=False
+            host="localhost",
+            user="root",
+            password="",
+            database="scan2care"
         )
     except Exception as e:
         print("DB ERROR:", e)
